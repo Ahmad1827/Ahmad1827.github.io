@@ -9,7 +9,8 @@
   "6. Calcule: ceasuri, mesaje, performanță",
   "7. Grile: fire, Java, pthreads",
   "8. Grile: algoritmi paraleli și complexitate",
-  "9. Grile: MPI și algoritmi distribuiți"
+  "9. Grile: MPI și algoritmi distribuiți",
+  "10. Tema 1: Black Friday (Java)"
  ],
  "problems": [
   {
@@ -2711,6 +2712,1431 @@
      "Tipuri diferite de servicii (e.g., distributed lock, DNS, etc.)",
      "Specificul organizației care dezvoltă soluția tehnologică",
      "Tipuri de date diferite (e.g., shopping cart, billing, product, etc.)"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "300",
+   "title": "Exemplul 1: stats_out.txt",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Exemplul 1 din enunț (`input_a`):\n\n`orders.txt`:\n\n```\no_z1educ4,6,EXPRESS\no_lovfpw0,3,ECONOMY\no_dhms1d5,7,STANDARD\n```\n\n`order_products.txt`:\n\n```\no_z1educ4,p_fdj3mele6v\no_dhms1d5,p_f4wa9o18ac\no_z1educ4,p_l2rxrmr3iu\no_dhms1d5,p_17u2b4v409\no_lovfpw0,p_3jtg509396\no_z1educ4,p_fdj3mele6v\no_dhms1d5,p_9kbicwfs64\no_z1educ4,p_rewpkndf37\no_lovfpw0,p_vh6bwlkpd4\no_z1educ4,p_w8veo5jlz5\no_dhms1d5,p_w8veo5jlz5\no_z1educ4,p_f4wa9o18ac\no_lovfpw0,p_fdj3mele6v\no_dhms1d5,p_4k1mnu1dvz\no_dhms1d5,p_vh6bwlkpd4\no_dhms1d5,p_vh6bwlkpd4\n```\n\nScrie cele trei linii din `stats_out.txt`.",
+   "hint": "O linie pe tier, în ordinea EXPRESS, STANDARD, ECONOMY: comenzile expediate, produsele lor și dubele, câte o dubă la fiecare 10 produse începute.",
+   "solution": "Fiecare tier are câte o comandă: `o_z1educ4` (6 produse), `o_dhms1d5` (7), `o_lovfpw0` (3). Fiecare val are sub 10 produse, deci pleacă o singură dubă, parțială: `EXPRESS,1,6,1`, `STANDARD,1,7,1`, `ECONOMY,1,3,1`.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "exp",
+      "label": "linia EXPRESS",
+      "answer": "EXPRESS,1,6,1",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     },
+     {
+      "id": "sta",
+      "label": "linia STANDARD",
+      "answer": "STANDARD,1,7,1",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     },
+     {
+      "id": "eco",
+      "label": "linia ECONOMY",
+      "answer": "ECONOMY,1,3,1",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     }
+    ]
+   }
+  },
+  {
+   "id": "301",
+   "title": "Exemplul 1: raport_out.txt",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Același Exemplul 1:\n\n`orders.txt`:\n\n```\no_z1educ4,6,EXPRESS\no_lovfpw0,3,ECONOMY\no_dhms1d5,7,STANDARD\n```\n\n`order_products.txt`:\n\n```\no_z1educ4,p_fdj3mele6v\no_dhms1d5,p_f4wa9o18ac\no_z1educ4,p_l2rxrmr3iu\no_dhms1d5,p_17u2b4v409\no_lovfpw0,p_3jtg509396\no_z1educ4,p_fdj3mele6v\no_dhms1d5,p_9kbicwfs64\no_z1educ4,p_rewpkndf37\no_lovfpw0,p_vh6bwlkpd4\no_z1educ4,p_w8veo5jlz5\no_dhms1d5,p_w8veo5jlz5\no_z1educ4,p_f4wa9o18ac\no_lovfpw0,p_fdj3mele6v\no_dhms1d5,p_4k1mnu1dvz\no_dhms1d5,p_vh6bwlkpd4\no_dhms1d5,p_vh6bwlkpd4\n```\n\nScrie liniile din `raport_out.txt` (cele mai comandate 5 produse), de sus în jos.",
+   "hint": "Numără bucățile fiecărui produs din toate comenzile expediate. Descrescător după număr, la egalitate alfabetic după ID.",
+   "solution": "Frecvențele: `p_fdj3mele6v` 3, `p_vh6bwlkpd4` 3, `p_f4wa9o18ac` 2, `p_w8veo5jlz5` 2, `p_17u2b4v409` 1, `p_3jtg509396` 1, `p_4k1mnu1dvz` 1, `p_9kbicwfs64` 1, `p_l2rxrmr3iu` 1, `p_rewpkndf37` 1. Primele cinci: `p_fdj3mele6v` și `p_vh6bwlkpd4` cu 3 (`f` < `v`), `p_f4wa9o18ac` și `p_w8veo5jlz5` cu 2, apoi dintre cele cu 1 alfabetic primul: `p_17u2b4v409` (`1` < `3` < `4` < `9` < `l` < `r`).",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "r0",
+      "label": "linia 1",
+      "answer": "p_fdj3mele6v,3",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r1",
+      "label": "linia 2",
+      "answer": "p_vh6bwlkpd4,3",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r2",
+      "label": "linia 3",
+      "answer": "p_f4wa9o18ac,2",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r3",
+      "label": "linia 4",
+      "answer": "p_w8veo5jlz5,2",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r4",
+      "label": "linia 5",
+      "answer": "p_17u2b4v409,1",
+      "hint": "id_produs,nr_bucati"
+     }
+    ]
+   }
+  },
+  {
+   "id": "302",
+   "title": "Exemplul 2: comenzi goale și coșuri abandonate",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Exemplul 2 din enunț (`input_d`):\n\n`orders.txt`:\n\n```\no_k2m8xq1,2,EXPRESS\no_e7wn0c3,0,STANDARD\no_r5tb9ua,1,ECONOMY\n```\n\n`order_products.txt`:\n\n```\no_k2m8xq1,p_c3v8n1x0qe\no_zz91kpd,p_a7d2k9lm0w\no_r5tb9ua,p_c3v8n1x0qe\no_k2m8xq1,p_c3v8n1x0qe\no_zz91kpd,p_h4q0w2s8re\n```\n\nCâte linii are fiecare fișier de ieșire?",
+   "hint": "`o_e7wn0c3` are 0 produse (Empty Order), `o_zz91kpd` nu există în `orders.txt` (Abandoned Cart). `stats_out.txt` are mereu trei linii.",
+   "solution": "`orders_out.txt`: 2 (comanda goală lipsește). `order_products_out.txt`: 2 + 1 = 3 (liniile lui `o_zz91kpd` se ignoră). `stats_out.txt`: 3, cu `STANDARD,0,0,0`. `raport_out.txt`: un singur produs expediat, `p_c3v8n1x0qe` în 3 bucăți, deci o linie.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "o",
+      "label": "orders_out.txt",
+      "answer": "2",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "p",
+      "label": "order_products_out.txt",
+      "answer": "3",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "s",
+      "label": "stats_out.txt",
+      "answer": "3",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "r",
+      "label": "raport_out.txt",
+      "answer": "1",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "303",
+   "title": "Cinci comenzi: câte linii",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Intrarea:\n\n`orders.txt`:\n\n```\no_k1,4,STANDARD\no_k2,0,EXPRESS\no_k3,12,EXPRESS\no_k4,3,ECONOMY\no_k5,2,EXPRESS\n```\n\n`order_products.txt`:\n\n```\no_k3,p_mouse\no_k1,p_tv\no_k3,p_cablu\no_k9,p_tv\no_k3,p_cablu\no_k4,p_husa\no_k3,p_mouse\no_k2,p_tv\no_k3,p_cablu\no_k1,p_cablu\no_k3,p_husa\no_k5,p_tv\no_k3,p_mouse\no_k4,p_cablu\no_k3,p_cablu\no_k1,p_tv\no_k3,p_boxa\no_k5,p_mouse\no_k3,p_cablu\no_k9,p_boxa\no_k3,p_tv\no_k4,p_husa\no_k3,p_cablu\no_k1,p_boxa\n```\n\nCâte linii are fiecare fișier? Câte linii din `order_products.txt` nu ajung în ieșire?",
+   "hint": "Comenzile cu 0 produse nu apar nicăieri, nici produsele lor. Liniile cu o comandă care nu e în `orders.txt` sunt coșuri abandonate. Liniile identice se scriu de câte ori apar.",
+   "solution": "Comenzi expediate: `o_k1`, `o_k3`, `o_k4`, `o_k5` (4). Produse: `4 + 12 + 3 + 2 = 21`. `o_k9` nu există: 2 linii abandonate. `o_k2` are 0 produse: linia lui (`o_k2,p_tv`) se ignoră. Verificare: `21 + 2 + 1 = 24` linii în intrare.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "o",
+      "label": "orders_out.txt",
+      "answer": "4",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "p",
+      "label": "order_products_out.txt",
+      "answer": "21",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "a",
+      "label": "linii de Abandoned Cart",
+      "answer": "2",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "i",
+      "label": "linii ale unei comenzi cu 0 produse (ignorate)",
+      "answer": "1",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "304",
+   "title": "Cinci comenzi: stats_out.txt",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Aceeași intrare:\n\n`orders.txt`:\n\n```\no_k1,4,STANDARD\no_k2,0,EXPRESS\no_k3,12,EXPRESS\no_k4,3,ECONOMY\no_k5,2,EXPRESS\n```\n\n`order_products.txt`:\n\n```\no_k3,p_mouse\no_k1,p_tv\no_k3,p_cablu\no_k9,p_tv\no_k3,p_cablu\no_k4,p_husa\no_k3,p_mouse\no_k2,p_tv\no_k3,p_cablu\no_k1,p_cablu\no_k3,p_husa\no_k5,p_tv\no_k3,p_mouse\no_k4,p_cablu\no_k3,p_cablu\no_k1,p_tv\no_k3,p_boxa\no_k5,p_mouse\no_k3,p_cablu\no_k9,p_boxa\no_k3,p_tv\no_k4,p_husa\no_k3,p_cablu\no_k1,p_boxa\n```\n\nScrie `stats_out.txt`.",
+   "hint": "EXPRESS are trei comenzi, dar una e goală. O dubă duce 10 produse; restul pleacă într-o cursă parțială.",
+   "solution": "EXPRESS: `o_k3` (12) și `o_k5` (2) — `o_k2` nu se expediază, deci 2 comenzi, 14 produse, `14 = 10 + 4`, deci 2 curse: `EXPRESS,2,14,2`. STANDARD: `STANDARD,1,4,1`. ECONOMY: `ECONOMY,1,3,1`.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "exp",
+      "label": "linia EXPRESS",
+      "answer": "EXPRESS,2,14,2",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     },
+     {
+      "id": "sta",
+      "label": "linia STANDARD",
+      "answer": "STANDARD,1,4,1",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     },
+     {
+      "id": "eco",
+      "label": "linia ECONOMY",
+      "answer": "ECONOMY,1,3,1",
+      "hint": "tier,nr_comenzi,nr_produse,nr_curse"
+     }
+    ]
+   }
+  },
+  {
+   "id": "305",
+   "title": "Cinci comenzi: raport_out.txt",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Aceeași intrare:\n\n`orders.txt`:\n\n```\no_k1,4,STANDARD\no_k2,0,EXPRESS\no_k3,12,EXPRESS\no_k4,3,ECONOMY\no_k5,2,EXPRESS\n```\n\n`order_products.txt`:\n\n```\no_k3,p_mouse\no_k1,p_tv\no_k3,p_cablu\no_k9,p_tv\no_k3,p_cablu\no_k4,p_husa\no_k3,p_mouse\no_k2,p_tv\no_k3,p_cablu\no_k1,p_cablu\no_k3,p_husa\no_k5,p_tv\no_k3,p_mouse\no_k4,p_cablu\no_k3,p_cablu\no_k1,p_tv\no_k3,p_boxa\no_k5,p_mouse\no_k3,p_cablu\no_k9,p_boxa\no_k3,p_tv\no_k4,p_husa\no_k3,p_cablu\no_k1,p_boxa\n```\n\nScrie `raport_out.txt`, de sus în jos.",
+   "hint": "Doar bucățile expediate contează: nu și cele ale lui `o_k2` sau `o_k9`.",
+   "solution": "Bucățile expediate: `p_cablu` 8, `p_mouse` 4, `p_tv` 4, `p_husa` 3, `p_boxa` 2. `p_tv` apare de 6 ori în fișier, dar `o_k2,p_tv` și `o_k9,p_tv` nu se expediază. La egalitate, alfabetic: `p_mouse` < `p_tv`. Raportul: `p_cablu,8`, `p_mouse,4`, `p_tv,4`, `p_husa,3`, `p_boxa,2`.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "r0",
+      "label": "linia 1",
+      "answer": "p_cablu,8",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r1",
+      "label": "linia 2",
+      "answer": "p_mouse,4",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r2",
+      "label": "linia 3",
+      "answer": "p_tv,4",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r3",
+      "label": "linia 4",
+      "answer": "p_husa,3",
+      "hint": "id_produs,nr_bucati"
+     },
+     {
+      "id": "r4",
+      "label": "linia 5",
+      "answer": "p_boxa,2",
+      "hint": "id_produs,nr_bucati"
+     }
+    ]
+   }
+  },
+  {
+   "id": "306",
+   "title": "Ordinea valurilor în orders_out.txt",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Aceeași intrare:\n\n`orders.txt`:\n\n```\no_k1,4,STANDARD\no_k2,0,EXPRESS\no_k3,12,EXPRESS\no_k4,3,ECONOMY\no_k5,2,EXPRESS\n```\n\n`order_products.txt`:\n\n```\no_k3,p_mouse\no_k1,p_tv\no_k3,p_cablu\no_k9,p_tv\no_k3,p_cablu\no_k4,p_husa\no_k3,p_mouse\no_k2,p_tv\no_k3,p_cablu\no_k1,p_cablu\no_k3,p_husa\no_k5,p_tv\no_k3,p_mouse\no_k4,p_cablu\no_k3,p_cablu\no_k1,p_tv\no_k3,p_boxa\no_k5,p_mouse\no_k3,p_cablu\no_k9,p_boxa\no_k3,p_tv\no_k4,p_husa\no_k3,p_cablu\no_k1,p_boxa\n```\n\nScrie ID-urile comenzilor din `orders_out.txt` în ordinea valurilor, despărțite prin virgulă. Într-un val ordinea e liberă.",
+   "hint": "Întâi valul EXPRESS, apoi STANDARD, apoi ECONOMY. Comanda goală nu apare.",
+   "solution": "EXPRESS: `o_k3`, `o_k5` (oricare primul); STANDARD: `o_k1`; ECONOMY: `o_k4`. Checkerul verifică ordinea valurilor, apoi sortează liniile.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "w",
+      "label": "comenzile, în ordine",
+      "answer": "o_k3,o_k5,o_k1,o_k4|o_k5,o_k3,o_k1,o_k4",
+      "hint": "o_a,o_b,..."
+     }
+    ]
+   }
+  },
+  {
+   "id": "307",
+   "title": "Câte curse",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Câte curse (`nr_curse`) are un val cu numărul de produse dat? Exemplul din enunț: 21 de produse în EXPRESS, 0 în STANDARD și 10 în ECONOMY dau `3, 0, 1`.",
+   "hint": "Loturi de exact 10, plus o cursă parțială dacă rămân între 1 și 9.",
+   "solution": "O cursă la fiecare 10 produse începute: 35 → 3 pline + 1 parțială = 4; 40 → 4; 9 → 1; 0 → 0 (val gol, nicio cursă); 101 → 11.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "a",
+      "label": "35 de produse",
+      "answer": "4",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "b",
+      "label": "40 de produse",
+      "answer": "4",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "c",
+      "label": "9 produse",
+      "answer": "1",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "d",
+      "label": "0 produse",
+      "answer": "0",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "e",
+      "label": "101 produse",
+      "answer": "11",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "308",
+   "title": "Comenzile împărțite între P agenți",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "`orders.txt` are `N = 10` comenzi (liniile 0..9), iar `P = 4`. Fiecare agent de nivel 1 cu ID-ul `id` ia liniile `[start, end)`, cu `start = id · N / P`, `end = min((id + 1) · N / P, N)` (împărțire întreagă), ca în laboratoare. Câte comenzi ia fiecare?",
+   "hint": "Calculează capetele: `0, 10/4, 20/4, 30/4, 10`.",
+   "solution": "Capetele: `0, 2, 5, 7, 10`, deci 2, 3, 2, 3 comenzi: aproximativ egal, fiecare comandă la exact un agent. Pentru fișier, același calcul se poate face pe octeți (cu ajustarea la început de linie) sau pe linii.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "a0",
+      "label": "agentul 0",
+      "answer": "2",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "a1",
+      "label": "agentul 1",
+      "answer": "3",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "a2",
+      "label": "agentul 2",
+      "answer": "2",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "a3",
+      "label": "agentul 3",
+      "answer": "3",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "309",
+   "title": "Rampa: cât așteaptă depozitul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Într-un val trebuie expediate 47 de produse. Rampa ține cel mult 20, un curier ia exact 10 dintr-o dată, iar la închiderea valului restul pleacă într-o cursă parțială.",
+   "hint": "Curierii pornesc doar cu dube pline cât timp valul e deschis.",
+   "solution": "47 = 4 · 10 + 7: patru curse pline, apoi, la închiderea valului, una parțială cu 7. `nr_curse = 5`. Pe rampă stau cel mult 20 de produse: un agent care găsește rampa plină așteaptă un loc (fără busy waiting).",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "p",
+      "label": "câte curse pline",
+      "answer": "4",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "r",
+      "label": "câte produse are cursa parțială",
+      "answer": "7",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "c",
+      "label": "nr_curse în stats_out.txt",
+      "answer": "5",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "m",
+      "label": "câte produse sunt cel mult pe rampă în același timp",
+      "answer": "20",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "310",
+   "title": "Câte thread-uri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Programul rulează cu `P = 4`. Fiecare nivel are cel mult `P` thread-uri, la fel pool-ul ForkJoin al raportului.",
+   "hint": "Thread-urile se pornesc o singură dată, la început, și se termină o singură dată, la final.",
+   "solution": "`3 · 4 = 12` pe niveluri, plus cel mult 4 în ForkJoinPool: 16 (fără `main`). Grupurile nu se recreează între valuri (-20p): același set de thread-uri trece prin toate trei.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "n",
+      "label": "thread-uri de lucru, cel mult, pe cele trei niveluri",
+      "answer": "12",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "t",
+      "label": "cu pool-ul ForkJoin",
+      "answer": "16",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "c",
+      "label": "de câte ori se creează grupul de pe nivelul 2 pentru trei valuri",
+      "answer": "1",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "311",
+   "title": "RecursiveTask pentru raport",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Frecvențele produselor se agregă cu un `RecursiveTask` pe lista celor `N = 100` de linii expediate: dacă intervalul are cel mult `T = 10` linii, le numără direct; altfel îl împarte în două jumătăți (`n / 2` și `n - n / 2`), face `fork()` pe una, `compute()` pe cealaltă, `join()` și combină hărțile.",
+   "hint": "Urmărește dimensiunile: 100 → 50, 50 → 25, 25 → 12, 13 → ...",
+   "solution": "100 → 50 + 50 → câte 25 + 25 → 12 + 13 → 6 + 6 și 6 + 7: fiecare 25 dă 4 frunze, deci `16` frunze și `15` sarcini împărțite (un arbore binar: frunze - 1). Adâncimea: 100, 50, 25, 12/13, 6/7 — nivelul 4.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "f",
+      "label": "câte sarcini numără direct (frunze)",
+      "answer": "16",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "s",
+      "label": "câte sarcini se împart",
+      "answer": "15",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "d",
+      "label": "adâncimea arborelui (nivelul rădăcinii 0)",
+      "answer": "4",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "312",
+   "title": "Punctajul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "O temă trece 31 din cele 40 de subteste (2p fiecare), iar README-ul și codul primesc 15p din 20. La corectare se găsește busy waiting. Câte puncte primește?",
+   "hint": "10 teste × 4 subteste × 2p = 80p; claritatea 20p; busy waiting: -20p.",
+   "solution": "`31 · 2 = 62`, `62 + 15 = 77`, `77 - 20 = 57`.",
+   "kind": "calc",
+   "spec": {
+    "fields": [
+     {
+      "id": "t",
+      "label": "testele automate",
+      "answer": "62",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "b",
+      "label": "înainte de penalizări",
+      "answer": "77",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     },
+     {
+      "id": "f",
+      "label": "final",
+      "answer": "57",
+      "number": true,
+      "tol": 0.01,
+      "hint": "un număr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "320",
+   "title": "Comanda marcată prea devreme",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Agentul de nivel 1 `A` are o comandă cu 2 produse; `W1` și `W2` (nivelul 2) expediază câte unul. `A` scrie comanda în `orders_out.txt` fără să aștepte, iar `out` ține câte produse erau expediate atunci.\n\n```\nshared shipped = 0, out = 0\nlock m\nthread A:\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n```\n\nCare sunt **toate** valorile cu care se poate termina `out`?",
+   "hint": "`A` poate citi oricând: înainte de ambele, între ele sau după.",
+   "solution": "`0`, `1` sau `2`. Doar `2` e corect: o comandă primește `,shipped` abia după ce toate produsele ei au fost expediate (altfel -20p). Lock-ul protejează contorul, dar nu îl face pe `A` să aștepte.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared shipped = 0, out = 0\nlock m\nthread A:\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)",
+    "ask": "out",
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "321",
+   "title": "Agentul află că s-au expediat toate",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Cele două produse ale comenzii lui `A` sunt expediate de `W1` și `W2`, fiecare scriind linia lui (`p1 = 1`, `p2 = 1`). `A` scrie comanda (`ord = p1 + p2`) doar după ce sunt scrise amândouă.\n\n```\nshared p1 = 0, p2 = 0, ord = 0\nthread A:\n  ord = p1 + p2\nthread W1:\n  p1 = 1\nthread W2:\n  p2 = 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `ord = 2`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Un semafor pe comandă, pornit de la 0: fiecare sarcină face `V` după ce și-a scris linia, iar agentul face `P` de câte ori are produse (în Java: `new Semaphore(0)` și `acquire(nr_produse)`).",
+   "solution": "O rezolvare:\n```\nshared p1 = 0, p2 = 0, ord = 0\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  ord = p1 + p2\nthread W1:\n  p1 = 1\n  V(done)\nthread W2:\n  p2 = 1\n  V(done)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared p1 = 0, p2 = 0, ord = 0\nthread A:\n  ord = p1 + p2\nthread W1:\n  p1 = 1\nthread W2:\n  p2 = 1",
+    "expect": {
+     "ord": 2
+    },
+    "keep": {
+     "A": [
+      "ord=p1+p2"
+     ],
+     "W1": [
+      "p1=1"
+     ],
+     "W2": [
+      "p2=1"
+     ]
+    },
+    "reference": "shared p1 = 0, p2 = 0, ord = 0\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  ord = p1 + p2\nthread W1:\n  p1 = 1\n  V(done)\nthread W2:\n  p2 = 1\n  V(done)",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "322",
+   "title": "Contorul comenzii și semnalul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). De data asta produsele comenzii sunt numărate într-un singur contor, `shipped`, crescut de fiecare sarcină. `A` scrie `out = shipped` când comanda e gata.\n\n```\nshared shipped = 0, out = 0\nthread A:\n  out = shipped\nthread W1:\n  shipped = shipped + 1\nthread W2:\n  shipped = shipped + 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `shipped = 2`, `out = 2`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Sunt două probleme: incrementările se pot pierde și `A` nu așteaptă. Fiecare cere alt mecanism.",
+   "solution": "O rezolvare:\n```\nshared shipped = 0, out = 0\nlock m\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared shipped = 0, out = 0\nthread A:\n  out = shipped\nthread W1:\n  shipped = shipped + 1\nthread W2:\n  shipped = shipped + 1",
+    "expect": {
+     "shipped": 2,
+     "out": 2
+    },
+    "keep": {
+     "A": [
+      "out=shipped"
+     ],
+     "W1": [
+      "shipped=shipped+1"
+     ],
+     "W2": [
+      "shipped=shipped+1"
+     ]
+    },
+    "reference": "shared shipped = 0, out = 0\nlock m\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)"
+   }
+  },
+  {
+   "id": "323",
+   "title": "Statistica pierde produse",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Trei thread-uri de nivel 2 cresc același contor `nr_produse` din statistici, fără sincronizare.\n\n```\nshared nr_produse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread W3:\n  nr_produse = nr_produse + 1\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât programul să se termine cu `nr_produse = 1`.",
+   "hint": "Toate trei trebuie să citească 0 înainte ca vreunul să scrie.",
+   "solution": "O ordine: `W1 W2 W3 W1 W2 W3`: toate citesc 0, toate scriu 1. De aceea enunțul cere acces sincronizat la contoare (`synchronized` sau `AtomicInteger`).",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared nr_produse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread W3:\n  nr_produse = nr_produse + 1",
+    "goal": {
+     "nr_produse": 1
+    }
+   }
+  },
+  {
+   "id": "324",
+   "title": "Contoarele din stats",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Două sarcini cresc `nr_produse`, iar un curier crește `nr_curse`. La final trebuie `nr_produse = 2`, `nr_curse = 1`.\n\n```\nshared nr_produse = 0, nr_curse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread C:\n  nr_curse = nr_curse + 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `nr_produse = 2`, `nr_curse = 1`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Doar contorul scris de mai multe fire are nevoie de protecție.",
+   "solution": "O rezolvare:\n```\nshared nr_produse = 0, nr_curse = 0\nlock m\nthread W1:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread C:\n  nr_curse = nr_curse + 1\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared nr_produse = 0, nr_curse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread C:\n  nr_curse = nr_curse + 1",
+    "expect": {
+     "nr_produse": 2,
+     "nr_curse": 1
+    },
+    "keep": {
+     "W1": [
+      "nr_produse=nr_produse+1"
+     ],
+     "W2": [
+      "nr_produse=nr_produse+1"
+     ],
+     "C": [
+      "nr_curse=nr_curse+1"
+     ]
+    },
+    "reference": "shared nr_produse = 0, nr_curse = 0\nlock m\nthread W1:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread C:\n  nr_curse = nr_curse + 1"
+   }
+  },
+  {
+   "id": "325",
+   "title": "Scrierea sincronizată nu ține ordinea valurilor",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Agentul `A` scrie o comandă EXPRESS (cifra 1), agentul `B` una STANDARD (cifra 2), fiecare sub lock-ul fișierului. `log` păstrează cifrele în ordinea scrierii: `12` înseamnă EXPRESS, apoi STANDARD.\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nCare sunt **toate** valorile cu care se poate termina `log`?",
+   "hint": "Lock-ul face ca scrierile să nu se amestece, dar nu spune cine scrie primul.",
+   "solution": "`12` sau `21`. `21` încalcă ordinea valurilor: o comandă STANDARD apare înaintea uneia EXPRESS. Lipsește bariera dintre valuri.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "ask": "log",
+    "values": [
+     12,
+     21
+    ]
+   }
+  },
+  {
+   "id": "326",
+   "title": "STANDARD înaintea lui EXPRESS",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Același program: `A` scrie o comandă EXPRESS (1), `B` una STANDARD (2).\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât programul să se termine cu `log = 21`.",
+   "hint": "`B` trebuie să ia lock-ul primul.",
+   "solution": "O ordine: `B B B B A A A A`: `log = 2`, apoi `21`.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "goal": {
+     "log": 21
+    }
+   }
+  },
+  {
+   "id": "327",
+   "title": "Bariera dintre valuri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Fă ca `B` (STANDARD) să scrie mereu după `A` (EXPRESS), așa cum trec agenții de nivel 1 de la un val la altul.\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `log = 12`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără semafoare.",
+   "hint": "Ambii agenți ajung la o barieră la sfârșitul valului EXPRESS; `B` nu are nimic în EXPRESS, dar trebuie să aștepte și el.",
+   "solution": "O rezolvare:\n```\nshared log = 0\nlock f\nbarrier v = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v)\nthread B:\n  await(v)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "expect": {
+     "log": 12
+    },
+    "keep": {
+     "A": [
+      "log=log*10+1"
+     ],
+     "B": [
+      "log=log*10+2"
+     ]
+    },
+    "reference": "shared log = 0\nlock f\nbarrier v = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v)\nthread B:\n  await(v)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "forbid": [
+     "sem"
+    ]
+   }
+  },
+  {
+   "id": "328",
+   "title": "Trei valuri, doi agenți",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). `A` are o comandă EXPRESS (1) și una ECONOMY (3), `B` una STANDARD (2). Ordinea corectă e `123`. Bariera de aici nu se reia, deci declară câte una pentru fiecare închidere de val (în Java, același `CyclicBarrier` se reutilizează).\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `log = 123`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără semafoare.",
+   "hint": "Fiecare agent trece prin toate valurile și așteaptă la sfârșitul fiecăruia, chiar dacă nu are nicio comandă în el.",
+   "solution": "O rezolvare:\n```\nshared log = 0\nlock f\nbarrier v1 = 2, v2 = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v1)\n  await(v2)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  await(v1)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n  await(v2)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "expect": {
+     "log": 123
+    },
+    "keep": {
+     "A": [
+      "log=log*10+1",
+      "log=log*10+3"
+     ],
+     "B": [
+      "log=log*10+2"
+     ]
+    },
+    "reference": "shared log = 0\nlock f\nbarrier v1 = 2, v2 = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v1)\n  await(v2)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  await(v1)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n  await(v2)",
+    "forbid": [
+     "sem"
+    ]
+   }
+  },
+  {
+   "id": "329",
+   "title": "Curierul așteaptă cu lock-ul luat",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Rampa are loc pentru un produs (`free = 1`). Agenții din depozit și curierul folosesc toți lock-ul `r` al rampei, iar așteptarea pe semafoare se face cu lock-ul luat.\n\n```\nshared ramp = 0\nlock r\nsem free = 1, full = 0\nthread W1:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread W2:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread C:\n  lock(r)\n  P(full)\n  ramp = ramp - 1\n  V(free)\n  unlock(r)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Ce se întâmplă dacă un thread adoarme pe un semafor ținând lock-ul de care are nevoie cel care l-ar trezi?",
+   "solution": "O ordine: `C C`: curierul ia lock-ul și adoarme în `P(full)`; agenții nu mai pot lua lock-ul ca să pună produsul. Altă ordine: `W1` pune produsul, `W2` ia lock-ul și așteaptă loc, curierul așteaptă lock-ul. Regula: nu aștepta pe o condiție ținând lock-ul (în Java `wait()` eliberează monitorul, un `Semaphore` nu).",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared ramp = 0\nlock r\nsem free = 1, full = 0\nthread W1:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread W2:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread C:\n  lock(r)\n  P(full)\n  ramp = ramp - 1\n  V(free)\n  unlock(r)",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "330",
+   "title": "Curierul numără rampa fără sincronizare",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Două sarcini pun câte un produs pe rampă; curierul se uită o singură dată cât e pe rampă (`seen`).\n\n```\nshared ramp = 0, seen = 0\nlock r\nthread W1:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread W2:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread C:\n  seen = ramp\n```\n\nCare sunt **toate** valorile cu care se poate termina `seen`?",
+   "hint": "Curierul nu ia lock-ul și nu așteaptă nimic.",
+   "solution": "`0`, `1` sau `2`: un curier care „se uită” nu știe când lotul e complet. De aici cele două semafoare ale producător–consumator: locuri libere și produse puse.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared ramp = 0, seen = 0\nlock r\nthread W1:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread W2:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread C:\n  seen = ramp",
+    "ask": "seen",
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "331",
+   "title": "Rampa: producător–consumator",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). O rampă în mic: încap **2** produse, un curier ia lotul de 2, iar la închiderea valului, ultimul produs. Trei agenți din depozit pun câte un produs (`ramp = ramp + 1`). Curierul notează câte produse găsește când pleacă cu lotul (`got`) și la ultima cursă (`last`). La final trebuie `got = 2` (lot plin, rampa n-a depășit capacitatea), `last = 1` și `ramp = 0`.\n\n```\nshared ramp = 0, got = 0, last = 0\nthread W1:\n  ramp = ramp + 1\nthread W2:\n  ramp = ramp + 1\nthread W3:\n  ramp = ramp + 1\nthread C:\n  got = ramp\n  ramp = ramp - 2\n  last = ramp\n  ramp = ramp - 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `got = 2`, `last = 1`, `ramp = 0`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Semaforul `free` (capacitatea) oprește al treilea produs până pleacă lotul, `full` îl ține pe curier până lotul e complet, iar lock-ul protejează rampa. Fără `free`, curierul ar putea găsi 3.",
+   "solution": "O rezolvare:\n```\nshared ramp = 0, got = 0, last = 0\nlock m\nsem free = 2, full = 0\nthread W1:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W2:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W3:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread C:\n  P(full)\n  P(full)\n  lock(m)\n  got = ramp\n  ramp = ramp - 2\n  unlock(m)\n  V(free)\n  V(free)\n  P(full)\n  lock(m)\n  last = ramp\n  ramp = ramp - 1\n  unlock(m)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared ramp = 0, got = 0, last = 0\nthread W1:\n  ramp = ramp + 1\nthread W2:\n  ramp = ramp + 1\nthread W3:\n  ramp = ramp + 1\nthread C:\n  got = ramp\n  ramp = ramp - 2\n  last = ramp\n  ramp = ramp - 1",
+    "expect": {
+     "got": 2,
+     "last": 1,
+     "ramp": 0
+    },
+    "keep": {
+     "W1": [
+      "ramp=ramp+1"
+     ],
+     "W2": [
+      "ramp=ramp+1"
+     ],
+     "W3": [
+      "ramp=ramp+1"
+     ],
+     "C": [
+      "got=ramp",
+      "ramp=ramp-2",
+      "last=ramp",
+      "ramp=ramp-1"
+     ]
+    },
+    "reference": "shared ramp = 0, got = 0, last = 0\nlock m\nsem free = 2, full = 0\nthread W1:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W2:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W3:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread C:\n  P(full)\n  P(full)\n  lock(m)\n  got = ramp\n  ramp = ramp - 2\n  unlock(m)\n  V(free)\n  V(free)\n  P(full)\n  lock(m)\n  last = ramp\n  ramp = ramp - 1\n  unlock(m)"
+   }
+  },
+  {
+   "id": "340",
+   "title": "Când e o comandă shipped",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Când primește o comandă linia `,shipped` în `orders_out.txt`?",
+   "hint": "O sarcină se consideră încheiată după scriere și după depunerea pe rampă.",
+   "solution": "Comanda e scrisă de agentul ei de nivel 1, abia după ce s-au terminat toate sarcinile create pentru ea. Marcarea mai devreme: -20p.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "după ce toate produsele ei au fost scrise în `order_products_out.txt` și puse pe rampă",
+     "când primul ei produs a fost expediat",
+     "când curierul a plecat cu ultimul ei produs",
+     "imediat ce agentul de nivel 1 a creat sarcinile ei"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "341",
+   "title": "Comanda cu 0 produse",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Ce se întâmplă cu o comandă din `orders.txt` cu `nr_produse = 0`?",
+   "hint": "Empty Order.",
+   "solution": "Comanda goală lipsește din `orders_out.txt` și nu se numără în `stats_out.txt`; liniile ei, dacă există, nu se expediază.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "apare în `orders_out.txt` cu `0,shipped`",
+     "produsele ei se expediază, dar comanda nu",
+     "programul se termină cu eroare",
+     "nu apare în fișierele de ieșire, iar liniile ei din `order_products.txt` se ignoră"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "342",
+   "title": "Coșul abandonat",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "O linie din `order_products.txt` are un ID de comandă care nu există în `orders.txt`. Ce faci cu ea?",
+   "hint": "Produsul a fost pus în coș, dar comanda nu a fost trimisă.",
+   "solution": "Coșurile abandonate nu se expediază și nu intră nici în raport, nici în statistici.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "o expediezi în valul ECONOMY",
+     "nu apare în nicio ieșire (Abandoned Cart)",
+     "o numeri doar în raport",
+     "o expediezi, dar fără comandă în `orders_out.txt`"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "343",
+   "title": "Linii identice",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "În `order_products.txt` linia `o_a,p_x` apare de 3 ori. Câte linii `o_a,p_x,shipped` trebuie să apară în `order_products_out.txt`?",
+   "hint": "Fiecare linie e un produs separat.",
+   "solution": "Produsul a fost comandat în 3 bucăți; fiecare bucată se expediază separat (de unde și cele 3 bucăți în raport).",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "1",
+     "0, liniile duplicate sunt invalide",
+     "depinde de câte thread-uri le-au preluat",
+     "3"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "344",
+   "title": "Ce verifică checkerul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Cum compară checkerul `orders_out.txt` și `order_products_out.txt` cu referința?",
+   "hint": "Într-un val ordinea liniilor e liberă.",
+   "solution": "`stats_out.txt` și `raport_out.txt` se compară exact, linie cu linie; celelalte două: ordinea valurilor, apoi conținutul sortat.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "linie cu linie, exact",
+     "verifică ordinea valurilor, apoi sortează liniile și le compară",
+     "doar numărul de linii",
+     "sortează liniile, fără să verifice ordinea valurilor"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "345",
+   "title": "Fișierele de intrare",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Cum citesc agenții de nivel 1 `orders.txt`?",
+   "hint": "Pasul 1: Citirea comenzilor.",
+   "solution": "Fiecare thread se ocupă de o parte a fișierului, aproximativ egală; în `order_products.txt` caută apoi produsele comenzilor lui (poate indexa totul într-o singură parcurgere).",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "`main` îl citește și împarte comenzile prin argumente",
+     "fiecare agent citește tot fișierul și ia comenzile cu ID-ul potrivit",
+     "un singur agent îl citește și pune comenzile într-o coadă",
+     "în paralel: fiecare citește o parte a fișierului, iar fiecare comandă e preluată de exact un thread"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "346",
+   "title": "Valul gol",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Niciun agent nu are comenzi STANDARD. Ce se întâmplă cu valul STANDARD?",
+   "hint": "Un val fără produse se încheie cu zero curse.",
+   "solution": "`stats_out.txt` are mereu exact trei linii. Agenții trec totuși prin val și așteaptă închiderea lui.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "se sare, iar `stats_out.txt` nu are linie pentru STANDARD",
+     "curierii fac o cursă goală",
+     "programul trece direct la raport",
+     "se încheie cu zero curse, iar `stats_out.txt` are linia `STANDARD,0,0,0`"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "347",
+   "title": "Agentul fără comenzi în val",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Un agent de nivel 1 nu are nicio comandă EXPRESS. Ce face în valul EXPRESS?",
+   "hint": "„Un thread care nu are nicio comandă într-un val trebuie să aștepte și el.”",
+   "solution": "Altfel ar putea scrie comenzi STANDARD cât timp alții încă scriu EXPRESS. Thread-urile nu se repornesc între valuri (-20p).",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "așteaptă și el ca toți ceilalți agenți să termine valul, apoi trece la STANDARD",
+     "trece direct la valul STANDARD",
+     "se termină și e repornit în valul următor",
+     "preia comenzi de la alt agent"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "348",
+   "title": "Linia se scrie imediat",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "De ce nu e voie să păstrezi liniile într-o colecție și să le scrii la final, în ordinea valurilor?",
+   "hint": "Penalizarea: produsele expediate amestecat, liniile scrise la final în ordine.",
+   "solution": "Fiecare linie se scrie imediat după ce produsul sau comanda a fost expediat(ă); ordinea în fișier trebuie să fie o consecință a sincronizării pe valuri.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ar fi prea lent pentru limita de 60 s",
+     "colecțiile Java nu sunt thread-safe",
+     "ordinea valurilor trebuie să vină din momentul expedierii; asta ar fi „valuri simulate” (-30p)",
+     "checkerul nu citește fișiere scrise la final"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "349",
+   "title": "Thread-urile de nivel 2 nu verifică",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Ce n-ar trebui să facă un thread de nivel 2 înainte să scrie linia unui produs?",
+   "hint": "Sarcinile trebuie împărțite astfel încât niciun produs să nu fie preluat de două ori.",
+   "solution": "Dacă fiecare produs e într-o singură sarcină, preluată de un singur thread, verificarea e inutilă: -10p. Scrierea în fișier rămâne sincronizată.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "să ia lock-ul fișierului",
+     "să aștepte un loc liber pe rampă",
+     "să verifice dacă produsul a fost deja marcat `,shipped`",
+     "să preia sarcina din coadă"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "350",
+   "title": "Rampa plină",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Rampa are 20 de produse. Ce face un agent din depozit care vrea să pună încă unul?",
+   "hint": "Producător–consumator cu buffer limitat.",
+   "solution": "Așteaptă un loc fără busy waiting: un `Semaphore` cu 20 de permise, o coadă blocantă de capacitate 20, sau `wait()`/`notifyAll()` pe monitorul rampei.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "îl pune oricum, rampa se mărește",
+     "se blochează până se eliberează un loc",
+     "îl dă direct unui curier",
+     "renunță și pune sarcina înapoi"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "351",
+   "title": "Curierii în timpul valului",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Pe rampă sunt 7 produse și valul nu s-a închis. Ce face un curier?",
+   "hint": "Cursa parțială e doar la închiderea valului.",
+   "solution": "Cât valul e deschis, un lot are exact 10 produse. După ce toate produsele valului au ajuns pe rampă, curierii iau loturile pline rămase și, dacă rămân 1–9 produse, unul face o cursă parțială.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "pleacă cu cele 7",
+     "ia 7 și așteaptă încă 3 în dubă",
+     "pleacă cu cele 7 doar dacă rampa e plină",
+     "așteaptă: în timpul valului pleacă doar cu loturi de exact 10"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "352",
+   "title": "Dubele nu amestecă valuri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "La închiderea valului EXPRESS pe rampă rămân 4 produse EXPRESS. Pot pleca împreună cu 6 produse STANDARD?",
+   "hint": "Cursele se numără o singură dată, pe tier.",
+   "solution": "Cele 4 pleacă într-o cursă parțială numărată la EXPRESS. Abia apoi agenții pot trimite sarcinile valului STANDARD.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "da, dacă dubele sunt pline",
+     "nu: fiecare cursă transportă produse dintr-un singur val; pleacă o cursă parțială cu 4",
+     "da, cursa se numără la STANDARD",
+     "da, cursa se numără la amândouă"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "353",
+   "title": "Când se trimit sarcinile următorului val",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Când pot agenții de nivel 1 să creeze sarcinile valului STANDARD?",
+   "hint": "Un val se încheie după ce comenzile lui au fost scrise în `orders_out.txt` și toate produsele au plecat în curse.",
+   "solution": "Altfel produsele STANDARD ar putea fi expediate înaintea celor EXPRESS.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "imediat ce și-au creat sarcinile EXPRESS",
+     "când rampa are loc",
+     "după ce primul curier EXPRESS a plecat",
+     "după ce valul EXPRESS s-a închis: comenzile scrise și toate produsele plecate de pe rampă"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "354",
+   "title": "Raportul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Cu ce trebuie calculate frecvențele din raport?",
+   "hint": "Penalizare de -20p altfel.",
+   "solution": "Agregarea se face cu ForkJoin; sortarea și selecția primelor 5 pot fi secvențiale, într-un thread de lucru, dar nu în `main`.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "un `ExecutorService` cu `Future`-uri",
+     "secvențial, în `main`, după închiderea ultimului val",
+     "`ForkJoinPool` și `RecursiveTask`, în afara metodei `main`",
+     "de thread-urile de nivel 2, în timpul expedierii"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "355",
+   "title": "Egalitate în raport",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Produsele `p_b` și `p_a` au câte 4 bucăți, `p_c` are 5. Care e ordinea în raport?",
+   "hint": "Descrescător după bucăți, apoi alfabetic.",
+   "solution": "5 > 4, iar între cele cu 4: `p_a` < `p_b`.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "`p_c`, `p_a`, `p_b`",
+     "`p_c`, `p_b`, `p_a`",
+     "`p_a`, `p_b`, `p_c`",
+     "`p_b`, `p_a`, `p_c`"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "356",
+   "title": "Thread-uri pentru fiecare comandă",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Ce penalizare are o temă care creează câte un thread nou pentru fiecare comandă?",
+   "hint": "„Nu creați câte un thread nou pentru fiecare comandă, pentru fiecare produs sau pentru fiecare val.”",
+   "solution": "Fiecare nivel are cel mult `P` thread-uri, pornite o singură dată la început; munca se împarte între ele.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "niciuna, dacă rezultatele sunt corecte",
+     "depășește limita de P thread-uri (-30p)",
+     "-10p",
+     "-100p"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "357",
+   "title": "Recrearea între valuri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "O temă pornește cele trei grupuri de thread-uri din nou pentru fiecare val. Cât pierde?",
+   "hint": "Thread-urile se pornesc o singură dată și se termină o singură dată.",
+   "solution": "Recrearea grupurilor de thread-uri între valuri: -20p.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "-10p",
+     "-20p",
+     "-30p",
+     "-100p"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "358",
+   "title": "Nedeterminism",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "O temă trece testele doar la unele rulări. Ce penalizare primește?",
+   "hint": "Blocajele și rezultatele nedeterministe se tratează la fel.",
+   "solution": "Deadlock sau rezultate nedeterministe: -100p, ca și implementarea secvențială.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "-20p",
+     "pierde doar punctele testelor picate la rularea oficială",
+     "-30p",
+     "-100p"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "359",
+   "title": "Busy waiting",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Care dintre următoarele e așteptare activă (busy waiting)?",
+   "hint": "Firul ocupă procesorul cât timp așteaptă.",
+   "solution": "Bucla goală consumă CPU (-20p). `acquire`, `await` și `wait()` adorm firul până e trezit; bucla din jurul lui `wait()` doar re-verifică condiția după trezire.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "`semaphore.acquire(n)`",
+     "`while (remaining.get() > 0) { }` în agentul de nivel 1",
+     "`barrier.await()`",
+     "`wait()` într-un bloc `synchronized`, în buclă cu condiția"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "360",
+   "title": "Ce înseamnă secvențial",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Care implementare primește -100p ca „secvențială”?",
+   "hint": "Output scris direct, fără prelucrarea produselor de către thread-uri.",
+   "solution": "Cu `P = 1` fiecare nivel are un thread: e o rulare legitimă. Sortarea finală poate fi secvențială. Penalizarea e pentru ocolirea celor trei niveluri.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "nivelul 2 are un singur thread pentru `P = 1`",
+     "sortarea raportului e secvențială",
+     "thread-urile pornesc, dar `main` scrie singur toate fișierele de ieșire",
+     "agenții de nivel 1 citesc fișierul pe rând, câte o linie"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "361",
+   "title": "Mecanisme permise",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Care dintre acestea NU e un mecanism din laboratoarele de Java, potrivit pentru temă?",
+   "hint": "„Vom accepta doar rezolvări construite exclusiv cu conceptele studiate la laboratoarele de Java.”",
+   "solution": "Altfel tema nu e acceptată, chiar dacă trece testele.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "o bibliotecă externă de cozi de mesaje (de exemplu Kafka)",
+     "`Semaphore`",
+     "`CyclicBarrier`",
+     "`ForkJoinPool` cu `RecursiveTask`"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "362",
+   "title": "CyclicBarrier pentru valuri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "De ce se potrivește `CyclicBarrier` mai bine decât un `CountDownLatch` pentru trecerea agenților de la un val la altul?",
+   "hint": "Thread-urile se întâlnesc de trei ori.",
+   "solution": "Un `CountDownLatch` nu se poate reseta; ar trebui trei. `CyclicBarrier` revine la starea inițială după ce trec toți.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "e mai rapid",
+     "se reutilizează: aceeași barieră închide toate cele trei valuri",
+     "permite unui thread să treacă fără ceilalți",
+     "numără produsele expediate"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "363",
+   "title": "Cine scrie comanda",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Ce thread scrie linia unei comenzi în `orders_out.txt`?",
+   "hint": "Pasul 4: Expedierea comenzii.",
+   "solution": "Agentul află, printr-un mecanism de sincronizare (nu prin busy waiting), că toate sarcinile comenzii lui s-au încheiat, apoi scrie linia.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ultimul thread de nivel 2 care i-a expediat un produs",
+     "curierul care a dus ultimul produs",
+     "`main`, la finalul valului",
+     "agentul de nivel 1 care s-a ocupat de comandă"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "364",
+   "title": "Sarcinile, indiferent de comandă",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Pot două produse ale aceleiași comenzi să fie expediate de două thread-uri de nivel 2 diferite, în același timp?",
+   "hint": "Figura 1: produsele lui `o_A` pot fi expediate de agenți diferiți.",
+   "solution": "Asta e paralelismul pe produs din aceeași comandă; de aceea agentul comenzii are nevoie de un semnal la sfârșit.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "da: thread-urile de nivel 2 preiau sarcinile indiferent de comanda din care provin",
+     "nu, o comandă aparține unui singur thread de nivel 2",
+     "doar dacă sunt produse diferite",
+     "doar în valul EXPRESS"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "365",
+   "title": "Scrierea în fișier",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "De ce trebuie sincronizată scrierea în `order_products_out.txt`?",
+   "hint": "Un singur fișier de ieșire, multe thread-uri.",
+   "solution": "Fără sincronizare, două scrieri se pot întrepătrunde și pot produce linii corupte. Ordinea din interiorul valului rămâne liberă.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ca liniile să iasă sortate",
+     "mai multe thread-uri de nivel 2 scriu în același fișier și liniile s-ar putea amesteca",
+     "ca să se păstreze ordinea din `order_products.txt`",
+     "nu trebuie, fiecare thread are fișierul lui"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "366",
+   "title": "Statisticile și raportul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Când se scriu `stats_out.txt` și `raport_out.txt`?",
+   "hint": "Pasul 6.",
+   "solution": "Contoarele se actualizează pe parcurs (sincronizat); fișierele se scriu o dată, la final, în afara metodei `main`.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "după fiecare val",
+     "la începutul programului, după citire",
+     "după închiderea valului ECONOMY, chiar dacă valul e gol",
+     "când s-a expediat ultima comandă, înainte ca ultima dubă să plece"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "367",
+   "title": "Limita de timp",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Un test rulează mai mult de 60 de secunde, din cauza unui deadlock. Ce se întâmplă?",
+   "hint": "Pașii checkerului.",
+   "solution": "Testul e 0p; în plus, un blocaj observat poate aduce -100p la corectare.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "primește punctele subtestelor deja scrise",
+     "se rulează din nou cu `P = 1`",
+     "checkerul așteaptă până se termină",
+     "testul primește 0p, iar rezultatele lui nu se mai verifică"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "368",
+   "title": "Arhiva",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Ce trebuie să conțină, în rădăcină, arhiva ZIP de pe Moodle?",
+   "hint": "Secțiunea Predare pe Moodle.",
+   "solution": "`make build` trebuie să genereze `Tema1.class` în rădăcină; README-ul explică împărțirea comenzilor, trecerea între valuri, sarcinile, rampa și curierii, sincronizarea și cum află un agent că o comandă e gata.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "doar `Tema1.class`",
+     "folderul `src` cu un proiect Maven",
+     "sursele `.java` fără pachete (cu clasa `Tema1`), `Makefile` cu `build` și `clean`, `README.pdf`",
+     "sursele și fișierele de ieșire generate"
     ],
     "answer": 2
    }
