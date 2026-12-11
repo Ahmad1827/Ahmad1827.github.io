@@ -1,6 +1,801 @@
 {
  "seturi": [
   {
+   "id": "rec",
+   "materie": "Informatică",
+   "clasa": "10",
+   "capitol": "3. Recursivitate",
+   "titlu": "Recursivitate",
+   "descriere": "Tot ce apare la un test grilă de recursivitate în clasa a X-a: noțiunile (condiția de oprire, stiva, recursivitatea directă și indirectă), valoarea întoarsă, ce se afișează, numărul de apeluri, completarea unui subprogram, parametri prin referință și variabile globale, vectori și șiruri, funcții date printr-o formulă și greșelile frecvente.",
+   "sectiuni": [
+    {
+     "titlu": "Noțiuni de bază",
+     "descriere": "Ce este un subprogram recursiv, condiția de oprire, stiva, recursivitatea directă și indirectă.",
+     "intrebari": [
+      {
+       "id": "rec-1",
+       "q": "Ce este un subprogram recursiv?",
+       "o": [
+        "Un subprogram care se autoapelează, direct sau prin intermediul altui subprogram",
+        "Un subprogram apelat de mai multe ori din main",
+        "Un subprogram fără parametri",
+        "Un subprogram care conține o instrucțiune repetitivă"
+       ],
+       "a": 0,
+       "e": "Recursivitatea înseamnă că subprogramul se apelează pe el însuși (direct) sau printr-un alt subprogram pe care îl apelează (indirect).",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "rec-2",
+       "q": "Ce se întâmplă la executarea unui subprogram recursiv care nu are condiție de oprire?",
+       "o": [
+        "Se autoapelează până se umple stiva, iar programul se oprește cu eroare",
+        "Întoarce automat valoarea 0",
+        "Compilatorul nu acceptă programul",
+        "Se execută o singură dată"
+       ],
+       "a": 0,
+       "e": "Fiecare apel ocupă loc pe stivă. Fără oprire, apelurile nu se mai termină și stiva se umple (stack overflow). Compilatorul nu verifică asta.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "rec-3",
+       "q": "Unde se memorează, la fiecare apel al unui subprogram recursiv, parametrii transmiși prin valoare și variabilele locale?",
+       "o": [
+        "În zona variabilelor globale, o singură dată pentru toate apelurile",
+        "Nu se memorează, se recalculează la nevoie",
+        "Pe hard disk",
+        "Pe stivă, fiecare apel având propriile copii"
+       ],
+       "a": 3,
+       "e": "La fiecare apel se pune pe stivă un nou nivel cu parametrii, variabilele locale și adresa de revenire. La terminarea apelului nivelul se elimină.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "rec-4",
+       "q": "Subprogramul A apelează subprogramul B, iar B apelează subprogramul A. Cum se numește acest tip de recursivitate?",
+       "o": [
+        "Nu este recursivitate",
+        "Iterație",
+        "Recursivitate indirectă",
+        "Recursivitate directă"
+       ],
+       "a": 2,
+       "e": "Recursivitatea directă: f se apelează pe sine. Indirectă: f apelează g, iar g apelează f. În C++ trebuie declarat prototipul celui definit al doilea.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "rec-5",
+       "q": "Instrucțiunile scrise într-un subprogram recursiv DUPĂ autoapel se execută...",
+       "o": [
+        "La revenirea din apeluri, în ordinea inversă a apelurilor",
+        "O singură dată, la primul apel",
+        "Niciodată",
+        "Înaintea autoapelului"
+       ],
+       "a": 0,
+       "e": "Apelul curent așteaptă terminarea autoapelului și abia apoi continuă. Ultimul apel făcut este primul care termină, ca la o stivă.",
+       "nivel": "medie"
+      }
+     ]
+    },
+    {
+     "titlu": "Ce valoare întoarce",
+     "descriere": "Valoarea întoarsă de un subprogram recursiv. Răspunsurile au fost verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "rec-6",
+       "q": "Ce valoare are f(5)?",
+       "o": [
+        "15",
+        "120",
+        "24",
+        "720"
+       ],
+       "a": 1,
+       "e": "f calculează n!: f(5) = 5 · 4 · 3 · 2 · 1 · f(0) = 120.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n == 0) return 1;\n    return n * f(n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-7",
+       "q": "Ce valoare are p(2, 10)?",
+       "o": [
+        "1024",
+        "2048",
+        "512",
+        "20"
+       ],
+       "a": 0,
+       "e": "p(a, b) = a · p(a, b − 1) și p(a, 0) = 1, deci p(a, b) = a la puterea b: 2¹⁰ = 1024.",
+       "nivel": "ușoară",
+       "cod": "int p(int a, int b) {\n    if (b == 0) return 1;\n    return a * p(a, b - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-8",
+       "q": "Ce valoare are f(36, 24)?",
+       "o": [
+        "12",
+        "4",
+        "24",
+        "6"
+       ],
+       "a": 0,
+       "e": "Este cmmdc prin scăderi repetate: (36, 24) → (12, 24) → (12, 12) → 12.",
+       "nivel": "ușoară",
+       "cod": "int f(int a, int b) {\n    if (a == b) return a;\n    if (a > b) return f(a - b, b);\n    return f(a, b - a);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-9",
+       "q": "Ce valoare are f(7)?",
+       "o": [
+        "8",
+        "21",
+        "7",
+        "13"
+       ],
+       "a": 3,
+       "e": "Șirul lui Fibonacci cu f(0) = 0, f(1) = 1: 0, 1, 1, 2, 3, 5, 8, 13. f(7) = 13.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-10",
+       "q": "Ce valoare are f(52918)?",
+       "o": [
+        "1",
+        "9",
+        "5",
+        "8"
+       ],
+       "a": 1,
+       "e": "f întoarce cea mai mare cifră: compară ultima cifră cu maximul cifrelor rămase.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n < 10) return n;\n    int c = f(n / 10);\n    if (c > n % 10) return c;\n    return n % 10;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-11",
+       "q": "Ce valoare are f(123456)?",
+       "o": [
+        "9",
+        "6",
+        "12",
+        "21"
+       ],
+       "a": 2,
+       "e": "O cifră se adună doar dacă numărul curent e par, adică dacă ultima lui cifră e pară. Se adună cifrele pare: 6 + 4 + 2 = 12.",
+       "nivel": "medie",
+       "cod": "int f(int n) {\n    if (n == 0) return 0;\n    if (n % 2 == 0) return n % 10 + f(n / 10);\n    return f(n / 10);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-12",
+       "q": "Ce valoare are f(1230, 0)?",
+       "o": [
+        "3210",
+        "321",
+        "123",
+        "1230"
+       ],
+       "a": 1,
+       "e": "Al doilea parametru adună cifrele în ordine inversă: r = 0, 0, 3, 32, 321. Zeroul din coada lui 1230 ajunge în față, unde nu contează.",
+       "nivel": "medie",
+       "cod": "int f(int n, int r) {\n    if (n == 0) return r;\n    return f(n / 10, r * 10 + n % 10);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-13",
+       "q": "Ce valoare are f(13)?",
+       "o": [
+        "111",
+        "1101",
+        "1011",
+        "13"
+       ],
+       "a": 1,
+       "e": "f scrie n în baza 2, ca număr zecimal: resturile împărțirii la 2 sunt 1, 0, 1, 1 (de la ultima cifră), iar înmulțirea cu 10 le pune la locul lor: 1101.",
+       "nivel": "medie",
+       "cod": "int f(int n) {\n    if (n == 0) return 0;\n    return n % 2 + 10 * f(n / 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-14",
+       "q": "Ce valoare are f(12, 1)?",
+       "o": [
+        "12",
+        "6",
+        "5",
+        "4"
+       ],
+       "a": 1,
+       "e": "f(n, d) numără divizorii lui n mai mari sau egali cu d. Divizorii lui 12: 1, 2, 3, 4, 6, 12.",
+       "nivel": "medie",
+       "cod": "int f(int n, int d) {\n    if (d > n) return 0;\n    return (n % d == 0) + f(n, d + 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-15",
+       "q": "Ce valoare are f(2741365)?",
+       "o": [
+        "246",
+        "5317",
+        "7135",
+        "2416"
+       ],
+       "a": 2,
+       "e": "Cifrele pare se sar, cele impare se păstrează în ordinea lor: 7, 1, 3, 5 → 7135.",
+       "nivel": "medie",
+       "cod": "int f(int n) {\n    if (n == 0) return 0;\n    if (n % 2 == 0) return f(n / 10);\n    return f(n / 10) * 10 + n % 10;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-16",
+       "q": "Ce valoare are f(8)?",
+       "o": [
+        "13",
+        "19",
+        "9",
+        "8"
+       ],
+       "a": 0,
+       "e": "Se calculează de jos în sus: f(0) = f(1) = f(2) = 1, f(3) = 2, f(4) = 3, f(5) = 4, f(6) = 6, f(7) = 9, f(8) = f(7) + f(5) = 13.",
+       "nivel": "grea",
+       "cod": "int f(int n) {\n    if (n < 3) return 1;\n    return f(n - 1) + f(n - 3);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-17",
+       "q": "Ce valoare are f(7, 13)?",
+       "o": [
+        "91",
+        "20",
+        "98",
+        "84"
+       ],
+       "a": 0,
+       "e": "Este înmulțirea „a la russe”: a se dublează, b se înjumătățește, iar a se adună când b e impar. 13 = 8 + 4 + 1, deci 7 + 28 + 56 = 91 = 7 · 13.",
+       "nivel": "grea",
+       "cod": "int f(int a, int b) {\n    if (b == 0) return 0;\n    if (b % 2 == 0) return f(a + a, b / 2);\n    return a + f(a + a, b / 2);\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Ce se afișează",
+     "descriere": "Afișarea înainte sau după autoapel, pe numere, caractere, vectori și șiruri. Verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "rec-18",
+       "q": "Ce se afișează la apelul f(4)?",
+       "o": [
+        "321",
+        "4321",
+        "1234",
+        "43210"
+       ],
+       "a": 1,
+       "e": "Afișarea e înaintea autoapelului: 4, apoi f(3) afișează 3 și așa mai departe. f(0) nu afișează nimic.",
+       "nivel": "ușoară",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        cout << n;\n        f(n - 1);\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-19",
+       "q": "Ce se afișează la apelul f(4)?",
+       "o": [
+        "123",
+        "01234",
+        "1234",
+        "4321"
+       ],
+       "a": 2,
+       "e": "Afișarea e după autoapel: f(4) așteaptă f(3), care așteaptă f(2)… Primul care afișează este f(1).",
+       "nivel": "ușoară",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        f(n - 1);\n        cout << n;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-20",
+       "q": "Ce se afișează la apelul f(3)?",
+       "o": [
+        "3213",
+        "123321",
+        "321123",
+        "32123"
+       ],
+       "a": 2,
+       "e": "La coborâre se afișează 3, 2, 1, iar la revenire, în ordine inversă, 1, 2, 3.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        cout << n;\n        f(n - 1);\n        cout << n;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-21",
+       "q": "Ce se afișează la apelul f(s), unde s este șirul \"info\"?",
+       "o": [
+        "info",
+        "fni",
+        "ofni",
+        "nfoi"
+       ],
+       "a": 2,
+       "e": "f(s + 1) înseamnă șirul fără primul caracter. Caracterul curent se afișează după restul, deci șirul apare inversat.",
+       "nivel": "ușoară",
+       "cod": "void f(char *s) {\n    if (*s) {\n        f(s + 1);\n        cout << *s;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-22",
+       "q": "Pentru v = {4, 7, 2, 9, 6, 8}, ce se afișează la apelul f(v, 6)?",
+       "o": [
+        "8624",
+        "4268",
+        "79",
+        "862"
+       ],
+       "a": 0,
+       "e": "Afișarea e înaintea autoapelului și se merge de la ultimul element spre primul: se afișează elementele pare de la dreapta la stânga.",
+       "nivel": "medie",
+       "cod": "void f(int v[], int n) {\n    if (n > 0) {\n        if (v[n - 1] % 2 == 0) cout << v[n - 1];\n        f(v, n - 1);\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-23",
+       "q": "Ce se afișează la apelul f(25, 3)?",
+       "o": [
+        "25",
+        "122",
+        "2201",
+        "221"
+       ],
+       "a": 3,
+       "e": "f afișează n în baza k: întâi cifrele lui n / k, apoi restul. 25 = 2 · 9 + 2 · 3 + 1, deci 221.",
+       "nivel": "medie",
+       "cod": "void f(int n, int k) {\n    if (n == 0) return;\n    f(n / k, k);\n    cout << n % k;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-24",
+       "q": "Ce se afișează la apelul f(3)?",
+       "o": [
+        "123121",
+        "112123",
+        "123112",
+        "321211"
+       ],
+       "a": 1,
+       "e": "f(3) apelează întâi f(2), care apelează f(1). Apoi, la revenire: f(1) afișează 1, f(2) afișează 12, f(3) afișează 123.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        f(n - 1);\n        for (int i = 1; i <= n; i++) cout << i;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-25",
+       "q": "Ce se afișează la apelul f(5)?",
+       "o": [
+        "1315131",
+        "135",
+        "13531",
+        "531"
+       ],
+       "a": 0,
+       "e": "f(1) afișează 1 (f(−1) nu face nimic). f(3) = f(1), 3, f(1): 131. f(5) = f(3), 5, f(3): 1315131.",
+       "nivel": "grea",
+       "cod": "void f(int n) {\n    if (n >= 1) {\n        f(n - 2);\n        cout << n;\n        f(n - 2);\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-26",
+       "q": "Ce se afișează la apelul f(12345)?",
+       "o": [
+        "13542",
+        "12345",
+        "53124",
+        "42135"
+       ],
+       "a": 2,
+       "e": "Numerele impare 12345, 123, 1 își afișează ultima cifră la coborâre: 5, 3, 1. Cele pare, 1234 și 12, o afișează la revenire, în ordine inversă: 2, apoi 4.",
+       "nivel": "grea",
+       "cod": "void f(int n) {\n    if (n != 0) {\n        if (n % 2 == 1) cout << n % 10;\n        f(n / 10);\n        if (n % 2 == 0) cout << n % 10;\n    }\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Numărul de apeluri",
+     "descriere": "De câte ori se apelează subprogramul (inclusiv primul apel) și câte niveluri ocupă pe stivă. Verificate numărând apelurile.",
+     "intrebari": [
+      {
+       "id": "rec-27",
+       "q": "Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(5)?",
+       "o": [
+        "5",
+        "4",
+        "6",
+        "120"
+       ],
+       "a": 2,
+       "e": "f(5), f(4), f(3), f(2), f(1), f(0): șase apeluri. Rezultatul 120 este o capcană.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n == 0) return 1;\n    return n * f(n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-28",
+       "q": "Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(2026)?",
+       "o": [
+        "3",
+        "5",
+        "4",
+        "8"
+       ],
+       "a": 2,
+       "e": "f(2026) → f(202) → f(20) → f(2). Câte un apel pentru fiecare cifră.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n < 10) return n;\n    return f(n / 10) + n % 10;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-29",
+       "q": "Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(5)?",
+       "o": [
+        "15",
+        "9",
+        "8",
+        "5"
+       ],
+       "a": 0,
+       "e": "Fie c(n) numărul de apeluri: c(0) = c(1) = 1, c(n) = 1 + c(n − 1) + c(n − 2). c(2) = 3, c(3) = 5, c(4) = 9, c(5) = 15.",
+       "nivel": "medie",
+       "cod": "int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-30",
+       "q": "Câte caractere * afișează apelul f(8)?",
+       "o": [
+        "8",
+        "16",
+        "15",
+        "7"
+       ],
+       "a": 2,
+       "e": "Fiecare apel afișează o steluță. T(1) = 1 și T(n) = 1 + 2 · T(n / 2): T(2) = 3, T(4) = 7, T(8) = 15.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n > 1) {\n        f(n / 2);\n        f(n / 2);\n    }\n    cout << '*';\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-31",
+       "q": "Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(89, 55)?",
+       "o": [
+        "10",
+        "11",
+        "9",
+        "5"
+       ],
+       "a": 0,
+       "e": "Algoritmul lui Euclid pe doi termeni Fibonacci consecutivi face cei mai mulți pași: (89, 55), (55, 34), (34, 21), (21, 13), (13, 8), (8, 5), (5, 3), (3, 2), (2, 1), (1, 0).",
+       "nivel": "grea",
+       "cod": "int f(int a, int b) {\n    if (b == 0) return a;\n    return f(b, a % b);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-32",
+       "q": "La calculul lui f(6), care este numărul maxim de apeluri ale lui f aflate în curs în același timp (niveluri pe stivă)?",
+       "o": [
+        "8",
+        "7",
+        "6",
+        "25"
+       ],
+       "a": 2,
+       "e": "Cel mai lung lanț este f(6) → f(5) → f(4) → f(3) → f(2) → f(1): 6 niveluri. Numărul total de apeluri (25) e altceva, iar f(6) = 8 e capcana.",
+       "nivel": "grea",
+       "cod": "int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Completează subprogramul",
+     "descriere": "Ce trebuie scris în locul punctelor ca subprogramul să facă ce cere enunțul. Verificate încercând fiecare variantă.",
+     "intrebari": [
+      {
+       "id": "rec-33",
+       "q": "Subprogramul f trebuie să întoarcă n!. Ce se scrie în locul punctelor?",
+       "o": [
+        "1",
+        "-1",
+        "n",
+        "0"
+       ],
+       "a": 0,
+       "e": "0! = 1. Cu 0, toate produsele ar ieși 0; cu n la fel, pentru că oprirea are loc la n = 0.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n == 0) return ...;\n    return n * f(n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-34",
+       "q": "Subprogramul f trebuie să întoarcă numărul de cifre ale lui n. Ce se scrie în locul punctelor?",
+       "o": [
+        "1 + f(n % 10)",
+        "n % 10 + f(n / 10)",
+        "f(n / 10)",
+        "1 + f(n / 10)"
+       ],
+       "a": 3,
+       "e": "O cifră (ultima) se numără și se continuă cu numărul fără ea, n / 10. f(n % 10) ar întoarce 1 indiferent de câte cifre are n.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n < 10) return 1;\n    return ...;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-35",
+       "q": "Subprogramul s trebuie să întoarcă suma primelor n elemente ale vectorului v (indexat de la 0). Ce se scrie în locul punctelor?",
+       "o": [
+        "v[0] + s(v, n - 1)",
+        "v[n - 1] + s(v, n - 1)",
+        "s(v, n - 1)",
+        "v[n] + s(v, n - 1)"
+       ],
+       "a": 1,
+       "e": "Ultimul dintre primele n elemente este v[n − 1]; v[n] este deja în afara lor.",
+       "nivel": "medie",
+       "cod": "int s(int v[], int n) {\n    if (n == 0) return 0;\n    return ...;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-36",
+       "q": "Apelul p(s, 0, strlen(s) − 1) trebuie să verifice dacă șirul s este palindrom. Ce se scrie în locul punctelor?",
+       "o": [
+        "p(s, i + 1, j - 1)",
+        "p(s, i, j - 1)",
+        "true",
+        "p(s, i + 1, j)"
+       ],
+       "a": 0,
+       "e": "Primul și ultimul caracter sunt egale, deci se verifică restul: de la i + 1 la j − 1. Cu true, „abca” ar ieși palindrom.",
+       "nivel": "medie",
+       "cod": "bool p(char s[], int i, int j) {\n    if (i >= j) return true;\n    if (s[i] != s[j]) return false;\n    return ...;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-37",
+       "q": "Apelul f(n), pentru n > 0, trebuie să afișeze cifrele lui n, în ordine, de la prima la ultima. Ce se scrie în locul punctelor?",
+       "o": [
+        "n > 9",
+        "n == 0",
+        "n % 10 > 0",
+        "n > 0"
+       ],
+       "a": 3,
+       "e": "Se continuă cât timp mai sunt cifre. Cu n > 9 s-ar pierde prima cifră, iar n % 10 > 0 s-ar opri la prima cifră 0 (de exemplu la 105).",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (...) {\n        f(n / 10);\n        cout << n % 10;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-38",
+       "q": "Subprogramul f trebuie să întoarcă cmmdc(a, b) prin algoritmul lui Euclid. Ce se scrie în locul punctelor?",
+       "o": [
+        "a, a % b",
+        "a - b, a",
+        "a % b, b",
+        "b, a % b"
+       ],
+       "a": 3,
+       "e": "cmmdc(a, b) = cmmdc(b, a % b), iar cmmdc(a, 0) = a. Cu „a % b, b” al doilea parametru nu scade niciodată la 0 și recursia nu se oprește.",
+       "nivel": "grea",
+       "cod": "int f(int a, int b) {\n    if (b == 0) return a;\n    return f(...);\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Referință, variabile globale și recursivitate indirectă",
+     "descriere": "Ce se schimbă când un parametru e transmis prin referință sau când apelurile folosesc o variabilă globală; subprograme care se apelează unul pe altul. Verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "rec-39",
+       "q": "Ce se afișează la executarea secvenței: int a = 3; f(a); ?",
+       "o": [
+        "012",
+        "210",
+        "321",
+        "000"
+       ],
+       "a": 3,
+       "e": "x este prin referință, deci toate apelurile lucrează cu variabila a. Ea scade 3 → 2 → 1 → 0, apoi fiecare apel, la revenire, afișează valoarea ei actuală: 0.",
+       "nivel": "medie",
+       "cod": "void f(int &x) {\n    if (x > 0) {\n        x--;\n        f(x);\n        cout << x;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-40",
+       "q": "Ce se afișează la executarea secvenței: int a = 3; f(a); ?",
+       "o": [
+        "210",
+        "123",
+        "000",
+        "012"
+       ],
+       "a": 3,
+       "e": "x este prin valoare: fiecare apel are copia lui. Apelurile au, după decrementare, x = 2, 1, 0, iar afișarea se face la revenire: întâi 0, apoi 1, apoi 2.",
+       "nivel": "medie",
+       "cod": "void f(int x) {\n    if (x > 0) {\n        x--;\n        f(x);\n        cout << x;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-41",
+       "q": "Ce se afișează la executarea secvenței: int s = 0; f(1234, s); cout << s; ?",
+       "o": [
+        "10",
+        "1234",
+        "4321",
+        "0"
+       ],
+       "a": 2,
+       "e": "s este prin referință: fiecare apel îi adaugă ultima cifră a lui n la dreapta: 4, 43, 432, 4321.",
+       "nivel": "medie",
+       "cod": "void f(int n, int &s) {\n    if (n != 0) {\n        s = s * 10 + n % 10;\n        f(n / 10, s);\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-42",
+       "q": "Variabila s este globală și are inițial valoarea 0. Ce valoare are s după apelul f(7)?",
+       "o": [
+        "16",
+        "12",
+        "4",
+        "10"
+       ],
+       "a": 1,
+       "e": "Se adună 7, 5, 3, 1 (16), iar fiecare dintre cele patru apeluri care au adunat scade 1 la revenire: 16 − 4 = 12.",
+       "nivel": "medie",
+       "cod": "int s = 0;\nvoid f(int n) {\n    if (n > 0) {\n        s += n;\n        f(n - 2);\n        s -= 1;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-43",
+       "q": "Ce valoare are f(7)?",
+       "o": [
+        "0",
+        "1",
+        "6",
+        "7"
+       ],
+       "a": 0,
+       "e": "f și g se apelează alternativ, scăzând n cu 1: f(7) → g(6) → f(5) → g(4) → f(3) → g(2) → f(1) → g(0) = 0. f(n) întoarce 1 doar pentru n par.",
+       "nivel": "medie",
+       "cod": "int g(int n);\nint f(int n) {\n    if (n == 0) return 1;\n    return g(n - 1);\n}\nint g(int n) {\n    if (n == 0) return 0;\n    return f(n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-44",
+       "q": "Ce se afișează la apelul a(10)?",
+       "o": [
+        "931410",
+        "1041",
+        "10439",
+        "104139"
+       ],
+       "a": 3,
+       "e": "a(10) afișează 10 și apelează b(9) → a(4) afișează 4 și apelează b(3) → a(1) afișează 1, b(0) nu face nimic. La revenire b(3) afișează 3, apoi b(9) afișează 9.",
+       "nivel": "grea",
+       "cod": "void b(int n);\nvoid a(int n) {\n    if (n > 0) {\n        cout << n;\n        b(n - 1);\n    }\n}\nvoid b(int n) {\n    if (n > 0) {\n        a(n / 2);\n        cout << n;\n    }\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Funcții definite printr-o formulă",
+     "descriere": "Funcții date matematic, ca în enunțurile de grilă, calculate de jos în sus. Verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "rec-45",
+       "q": "Se consideră funcția f(n) = 1 pentru n = 0 și f(n) = 2 · f(n − 1) + 1 pentru n > 0. Ce valoare are f(5)?",
+       "o": [
+        "64",
+        "11",
+        "31",
+        "63"
+       ],
+       "a": 3,
+       "e": "f(1) = 3, f(2) = 7, f(3) = 15, f(4) = 31, f(5) = 63; în general f(n) = 2ⁿ⁺¹ − 1.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n == 0) return 1;\n    return 2 * f(n - 1) + 1;\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-46",
+       "q": "Se consideră C(n, k) = 1 dacă k = 0 sau k = n, iar altfel C(n, k) = C(n − 1, k − 1) + C(n − 1, k). Ce valoare are C(6, 2)?",
+       "o": [
+        "15",
+        "30",
+        "12",
+        "6"
+       ],
+       "a": 0,
+       "e": "Este triunghiul lui Pascal: C(6, 2) = combinări de 6 luate câte 2 = 6 · 5 / 2 = 15.",
+       "nivel": "medie",
+       "cod": "int C(int n, int k) {\n    if (k == 0 || k == n) return 1;\n    return C(n - 1, k - 1) + C(n - 1, k);\n}",
+       "verificat": true
+      },
+      {
+       "id": "rec-47",
+       "q": "Se consideră f(n) = n − 10 dacă n > 100, iar altfel f(n) = f(f(n + 11)). Ce valoare are f(95)?",
+       "o": [
+        "91",
+        "85",
+        "106",
+        "95"
+       ],
+       "a": 0,
+       "e": "Este funcția 91 a lui McCarthy: pentru orice n ≤ 100, f(n) = 91. De exemplu f(100) = f(f(111)) = f(101) = 91.",
+       "nivel": "grea",
+       "cod": "int f(int n) {\n    if (n > 100) return n - 10;\n    return f(f(n + 11));\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Greșeli frecvente",
+     "descriere": "Recursii care nu se opresc, autoapeluri greșite, return uitat și recursii prea lente.",
+     "intrebari": [
+      {
+       "id": "rec-48",
+       "q": "Ce se întâmplă la apelul f(3)?",
+       "o": [
+        "Întoarce 6",
+        "Recursia nu se oprește: apelurile continuă cu valori negative până se umple stiva",
+        "Întoarce 0",
+        "Programul nu se compilează"
+       ],
+       "a": 1,
+       "e": "Lipsește condiția de oprire: f(3) → f(2) → f(1) → f(0) → f(−1) → … Compilatorul acceptă programul, eroarea apare la executare.",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    return n * f(n - 1);\n}"
+      },
+      {
+       "id": "rec-49",
+       "q": "Pentru care dintre apeluri subprogramul f se oprește?",
+       "o": [
+        "f(7)",
+        "f(-2)",
+        "f(6)",
+        "f(5)"
+       ],
+       "a": 2,
+       "e": "Oprirea are loc doar la n == 0, iar n scade din 2 în 2: din 6 se ajunge la 4, 2, 0. Din număr impar sau negativ se trece pe lângă 0 și recursia nu se mai termină.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n == 0) return;\n    cout << n;\n    f(n - 2);\n}"
+      },
+      {
+       "id": "rec-50",
+       "q": "Ce se întâmplă la apelul f(3)?",
+       "o": [
+        "Se afișează 3",
+        "Se afișează 321",
+        "Se afișează 32",
+        "Se afișează 3 la nesfârșit, până se umple stiva"
+       ],
+       "a": 3,
+       "e": "f(n--) transmite valoarea lui n de dinainte de decrementare, deci fiecare autoapel primește tot 3. Corect este f(n − 1).",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        cout << n;\n        f(n--);\n    }\n}"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "dei",
    "materie": "Informatică",
    "clasa": "10",
